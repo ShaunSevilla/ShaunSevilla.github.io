@@ -84,14 +84,17 @@
 		$("quiz-rare").hidden = !lastResult.rare;
 		$("quiz-cta").textContent = persona.cta;
 		const notes = `Took the money persona quiz: ${persona.name}. ${persona.blindSpot}`;
-		$("quiz-book").href = `booking.html?${new URLSearchParams({ topic: "Money persona", notes }).toString()}`;
+		const wa = (text) => (window.SHAUN_CONTACT ? window.SHAUN_CONTACT.whatsapp(text) : "contact.html");
+		$("quiz-book").href = wa(`Hi Shaun! ${notes}`);
 		const topicBox = $("quiz-topics");
 		topicBox.innerHTML = "<span>Ask Shaun about</span>";
 		(persona.topics || []).forEach((topic) => {
 			const link = document.createElement("a");
 			link.className = "topic-chip";
 			link.textContent = topic;
-			link.href = `booking.html?${new URLSearchParams({ topic: "Money persona", ask: topic, notes: `I'd like to talk about: ${topic}\n\n${notes}` }).toString()}`;
+			link.href = wa(`Hi Shaun! I'd like to talk about: ${topic}\n\n${notes}`);
+			link.target = "_blank";
+			link.rel = "noopener noreferrer";
 			topicBox.appendChild(link);
 		});
 		$("quiz-share-status").textContent = "";

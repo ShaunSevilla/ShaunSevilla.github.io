@@ -4,7 +4,7 @@
 //   • numeric keypad on phones
 //   • answers are remembered on this device, so nobody retypes their CPF balance
 //   • the result scrolls into view, with a "Discuss this with Shaun" button
-//     that carries the numbers into the booking form's notes
+//     that opens WhatsApp with the numbers already in the message
 (function () {
 	const STORAGE_KEY = "ss-calculator-inputs-v1";
 
@@ -60,7 +60,7 @@
 		return String(value);
 	}
 
-	// Plain-text summary of a result for the booking notes (max 1,000 chars).
+	// Plain-text summary of a result for the WhatsApp message (max 1,000 chars).
 	function summarise(details, form, resultBox) {
 		const name = details.dataset.calculator || "Calculator";
 		const lines = ["From the " + name + " calculator on the website:"];
@@ -89,8 +89,8 @@
 		return lines.join("\n").slice(0, 1000);
 	}
 
-	// Small "ask Shaun about..." buttons under each result. Each opens the
-	// booking form with that topic and the numbers already in the notes.
+	// Small "ask Shaun about..." buttons under each result. Each opens WhatsApp
+	// with that topic and the numbers already in the message.
 	const TOPICS = {
 		tax: ["Is SRS worth it for me?", "CPF top-ups for tax", "Planning for next year's tax"],
 		afford: ["Grants check", "BTO vs resale", "HDB vs bank loan", "Loan offsetting"],
@@ -124,16 +124,17 @@
 		return TOPICS.afford;
 	}
 
+	function whatsapp(message) {
+		const c = window.SHAUN_CONTACT;
+		return c ? c.whatsapp(message) : "contact.html";
+	}
+
 	function topicChips(details, summary) {
 		const topics = topicsFor(details);
 		if (!topics.length) return "";
 		const chips = topics.map(function (topic) {
-			const params = new URLSearchParams({
-				topic: details.dataset.calculator || "",
-				ask: topic,
-				notes: ("I'd like to talk about: " + topic + "\n\n" + summary).slice(0, 1000),
-			});
-			return '<a class="topic-chip" href="booking.html?' + params.toString() + '">' + topic + "</a>";
+			const href = whatsapp("Hi Shaun! I'd like to talk about: " + topic + "\n\n" + summary);
+			return '<a class="topic-chip" href="' + href + '" target="_blank" rel="noopener noreferrer">' + topic + "</a>";
 		});
 		return '<div class="topic-chips"><span>Ask Shaun about</span>' + chips.join("") + "</div>";
 	}
@@ -204,16 +205,12 @@
 		foldNotes(resultBox);
 
 		const summary = summarise(details, form, resultBox);
-		const params = new URLSearchParams({
-			topic: details.dataset.calculator || "",
-			notes: summary,
-		});
 
 		const actions = document.createElement("div");
 		actions.className = "calculator-actions";
 		actions.innerHTML =
 			topicChips(details, summary) +
-			'<a class="bot-cta-link bot-cta-primary" href="booking.html?' + params.toString() + '">Discuss this with Shaun <i class="fas fa-arrow-right" aria-hidden="true"></i></a>';
+			'<a class="bot-cta-link bot-cta-primary" href="' + whatsapp("Hi Shaun! Could we go through this?\n\n" + summary) + '" target="_blank" rel="noopener noreferrer">Ask Shaun on WhatsApp <i class="fab fa-whatsapp" aria-hidden="true"></i></a>';
 		if (window.ShareFriend) {
 			const url = location.origin + location.pathname + "#" + details.id;
 			const name = details.dataset.calculator || "money";

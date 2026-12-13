@@ -10,7 +10,6 @@
 .fa-arrow-up-right-from-square{--fa:"\f08e"}
 .fa-book-open{--fa:"\f518"}
 .fa-car{--fa:"\f1b9"}
-.fa-chart-column{--fa:"\e0e3"}
 .fa-chart-line{--fa:"\f201"}
 .fa-chevron-down{--fa:"\f078"}
 .fa-code{--fa:"\f121"}
@@ -30,6 +29,7 @@
 .fa-landmark{--fa:"\f66f"}
 .fa-lightbulb{--fa:"\f0eb"}
 .fa-linkedin{--fa:"\f08c"}
+.fa-phone{--fa:"\f095"}
 .fa-piggy-bank{--fa:"\f4d3"}
 .fa-receipt{--fa:"\f543"}
 .fa-rotate-left{--fa:"\f2ea"}
@@ -39,3 +39,4 @@
 .fa-tiktok{--fa:"\e07b"}
 .fa-umbrella{--fa:"\f0e9"}
 .fa-wallet{--fa:"\f555"}
+.fa-whatsapp{--fa:"\f232"}

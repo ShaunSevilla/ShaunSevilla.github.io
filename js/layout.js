@@ -1,4 +1,15 @@
 (function () {
+	// One place for how to reach Shaun. WhatsApp links can carry a ready-made message.
+	const PHONE = "+65 9389 0200";
+	const WHATSAPP = "6593890200";
+	window.SHAUN_CONTACT = {
+		phone: PHONE,
+		tel: "tel:+" + WHATSAPP,
+		whatsapp: function (message) {
+			return "https://wa.me/" + WHATSAPP + (message ? "?text=" + encodeURIComponent(message) : "");
+		},
+	};
+
 	function buildNav(root, page) {
 		const links = [
 			{
@@ -15,11 +26,6 @@
 				key: "guide",
 				label: "Money Guide",
 				href: `${root}/Pages/sg-money-guide.html`,
-			},
-			{
-				key: "market",
-				label: "Markets",
-				href: `${root}/Pages/market-update.html`,
 			},
 			{
 				key: "software",
@@ -48,7 +54,7 @@
 		return `
 			<div class="nav-inner">
 				<a href="${root}/index.html" class="nav-logo" aria-label="Shaun Sevilla, home"><img src="${root}/assets/logo/mark-nav.svg" alt="" width="34" height="34" /></a>
-				${page === "booking" ? "" : `<a href="${root}/Pages/booking.html" class="nav-book">Book a chat</a>`}
+				${page === "contact" ? "" : `<a href="${root}/Pages/contact.html" class="nav-book">Contact me</a>`}
 				<button class="nav-hamburger" id="nav-hamburger" aria-label="Toggle navigation" aria-controls="nav-links" aria-expanded="false">
 					<span></span><span></span><span></span>
 				</button>
@@ -60,6 +66,7 @@
 	}
 
 	const SOCIAL = [
+		[window.SHAUN_CONTACT.whatsapp("Hi Shaun! I found you on your website."), "fab fa-whatsapp", "WhatsApp"],
 		["mailto:shaun.sevilla@aiafa.com.sg", "fas fa-envelope", "Email"],
 		["https://www.linkedin.com/in/shaunsevilla/", "fab fa-linkedin", "LinkedIn"],
 		["https://github.com/ShaunSevilla", "fab fa-github", "GitHub"],
@@ -74,13 +81,11 @@
 		return `
 			<div class="container">
 				<div class="footer-tools">
-					<span>Free tools</span>
+					<span>Explore</span>
 					<a href="${root}/Pages/financial-advisory.html#calculators">Calculators</a>
 					<a href="${root}/Pages/money-quiz.html">Money Quiz</a>
 					<a href="${root}/Pages/sg-money-guide.html">Money Guide</a>
-					<a href="${root}/Pages/market-update.html">Market Update</a>
-					<a href="https://t.me/ProsperityPath_bot?start=menu" ${ext}>Telegram Bot</a>
-					<a href="${root}/Pages/booking.html">Book a Chat</a>
+					<a href="${root}/Pages/contact.html">Contact</a>
 				</div>
 				<div class="footer-contact-links">${social}</div>
 				<p class="footer-disclosure">Shaun Sevilla is a financial adviser with Ascendence Wealth Management (AWM), AIA Singapore. Everything on this site is general information for education. It is not financial advice and does not consider your personal situation. Calculators give estimates only. Investments carry risk and past performance does not predict future returns.</p>

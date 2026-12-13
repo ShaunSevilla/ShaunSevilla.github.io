@@ -644,13 +644,6 @@ section {
 	filter: saturate(0.95) contrast(1.02);
 }
 
-/* Booking's photo (booking-cutout.png) was shot facing the opposite way
-   from the rest of the cutouts, so it's mirrored back to face into the
-   page (toward the heading) instead of off the edge of the screen. */
-.booking-hero .page-hero-photo img {
-	transform: scaleX(-1);
-}
-
 .detail-intro {
 	max-width: 760px;
 	font-size: 1rem;
@@ -737,12 +730,6 @@ section {
 	font-size: 0.9rem;
 }
 
-.consultation-hours {
-	display: grid;
-	grid-template-columns: repeat(4, 1fr);
-	gap: 0.75rem;
-}
-
 .consultation-actions {
 	display: flex;
 	flex-direction: column;
@@ -754,128 +741,34 @@ section {
 	width: 100%;
 }
 
-.consultation-hours a {
-	padding: 0.65rem 0.8rem;
-	border: 1px solid var(--border);
-	color: var(--gold);
-	font-size: 0.7rem;
-	letter-spacing: 0.1em;
-	text-align: center;
+.consultation-actions {
+	min-width: min(100%, 17rem);
+}
+
+.consultation-more {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 0.5rem;
+	min-height: 44px;
+	color: var(--text-muted);
+	font-size: 0.72rem;
+	letter-spacing: 0.14em;
 	text-transform: uppercase;
+	transition: color var(--transition);
 }
 
-/* BOOKING */
-.booking-hero {
-	padding-bottom: 3rem;
+.consultation-more:hover,
+.consultation-more:focus-visible {
+	color: var(--gold);
 }
 
-.booking-section {
-	padding-top: 2rem;
-}
+/* FORMS (calculators and the strength check share these) */
 
-.booking-layout {
-	display: grid;
-	grid-template-columns: minmax(0, 1fr) minmax(320px, 0.8fr);
-	gap: 2rem;
-	align-items: start;
-}
-
-.booking-picker,
 .booking-form {
 	padding: var(--card-padding);
 	border: 1px solid var(--border);
 	background: var(--surface);
-}
-
-.booking-step {
-	display: flex;
-	gap: 1rem;
-	align-items: flex-start;
-	margin-bottom: 1.25rem;
-}
-
-.booking-step:not(:first-child) {
-	margin-top: 2rem;
-}
-
-.booking-step-number {
-	color: var(--gold);
-	font-size: 0.7rem;
-	font-weight: 600;
-	letter-spacing: 0.12em;
-	padding-top: 0.35rem;
-}
-
-.booking-step h2 {
-	font-size: var(--card-title-size);
-	margin-bottom: 0.25rem;
-}
-
-.booking-step p {
-	color: var(--text-muted);
-	font-size: 0.8rem;
-}
-
-.booking-dates {
-	display: grid;
-	grid-template-columns: repeat(auto-fit, minmax(112px, 1fr));
-	gap: 0.6rem;
-}
-
-.booking-date,
-.booking-time {
-	border: 1px solid var(--border);
-	background: var(--bg);
-	color: var(--text);
-	font: inherit;
-	cursor: pointer;
-	transition: background var(--transition), border-color var(--transition), color var(--transition);
-}
-
-.booking-date {
-	padding: 0.75rem 0.5rem;
-	font-size: 0.76rem;
-}
-
-.booking-date:hover,
-.booking-date.selected,
-.booking-time:hover:not(:disabled),
-.booking-time.selected {
-	border-color: var(--gold);
-	background: var(--gold-faint);
-	color: var(--gold);
-}
-
-.booking-times {
-	display: grid;
-	grid-template-columns: repeat(2, minmax(0, 1fr));
-	gap: 0.75rem;
-}
-
-.booking-time {
-	display: flex;
-	flex-direction: column;
-	align-items: flex-start;
-	gap: 0.2rem;
-	padding: 1rem;
-	text-align: left;
-}
-
-.booking-time span {
-	font-size: 0.86rem;
-}
-
-.booking-time small {
-	color: var(--text-muted);
-	font-size: 0.7rem;
-	letter-spacing: 0.08em;
-	text-transform: uppercase;
-}
-
-.booking-time:disabled {
-	cursor: not-allowed;
-	opacity: 0.38;
-	background: var(--surface-2);
 }
 
 .booking-form {
@@ -957,8 +850,7 @@ section {
 	opacity: 0.35;
 }
 
-.booking-status,
-.booking-empty {
+.booking-status {
 	color: var(--text-muted);
 	font-size: 0.78rem;
 }
@@ -969,12 +861,6 @@ section {
 
 .booking-status.success {
 	color: #91c99a;
-}
-
-.booking-honeypot {
-	position: absolute;
-	left: -10000px;
-	opacity: 0;
 }
 
 .github-preview {
@@ -1869,7 +1755,8 @@ footer {
 
 	.footer-contact-links {
 		display: grid;
-		grid-template-columns: repeat(6, 44px);
+		grid-template-columns: repeat(7, 44px);
+		gap: 0.25rem;
 	}
 
 	.footer-contact-links a {
@@ -1928,13 +1815,6 @@ footer {
 }
 
 @media (max-width: 840px) {
-	.booking-layout {
-		grid-template-columns: 1fr;
-	}
-
-	.consultation-hours {
-		grid-template-columns: repeat(2, 1fr);
-	}
 
 	.github-preview-head {
 		align-items: flex-start;
@@ -2242,17 +2122,8 @@ footer {
 		text-align: center;
 	}
 
-	.booking-picker,
 	.booking-form {
 		padding: var(--card-padding);
-	}
-
-	.booking-times {
-		grid-template-columns: 1fr;
-	}
-
-	.consultation-hours {
-		grid-template-columns: 1fr 1fr;
 	}
 }
 
@@ -2478,9 +2349,7 @@ footer {
 	border-top: 1px solid var(--border);
 }
 
-.calculator-intro a,
-.booking-alt a,
-.booking-prefill-note a {
+.calculator-intro a {
 	color: var(--gold);
 	text-decoration: underline;
 	text-underline-offset: 3px;
@@ -2497,19 +2366,6 @@ footer {
 }
 
 /* Booking: prefill note, retry, calendar links */
-.booking-alt {
-	margin-top: 0.75rem;
-	font-size: 0.9rem;
-}
-
-.booking-prefill-note {
-	padding: 0.8rem 1rem;
-	border: 1px solid var(--gold-dim);
-	background: var(--gold-faint);
-	color: var(--text);
-	font-size: 0.82rem;
-	line-height: 1.55;
-}
 
 .booking-status a {
 	color: var(--gold);
@@ -2521,27 +2377,6 @@ footer {
 	display: block;
 	margin-bottom: 0.25rem;
 	color: var(--text);
-}
-
-.booking-retry {
-	background: none;
-	border: 1px solid currentColor;
-	color: inherit;
-	font: inherit;
-	padding: 0.1rem 0.55rem;
-	cursor: pointer;
-}
-
-.booking-calendar-links {
-	display: flex;
-	flex-wrap: wrap;
-	gap: 0.5rem 1.2rem;
-	margin-top: 0.75rem;
-}
-
-.booking-empty a {
-	color: var(--gold);
-	text-decoration: underline;
 }
 
 /* Contact page quick actions */
@@ -3516,52 +3351,6 @@ footer {
 }
 
 /* Booking: what to expect */
-.booking-expect {
-	padding: 0 0 1rem;
-}
-
-.booking-expect-grid {
-	display: grid;
-	grid-template-columns: repeat(4, minmax(0, 1fr));
-	gap: 1rem;
-	margin-top: 1rem;
-}
-
-.booking-expect-grid article {
-	padding: 1.2rem 1.25rem;
-	border: 1px solid var(--border);
-	background: var(--surface);
-}
-
-.booking-expect-grid span {
-	color: var(--gold);
-	font-size: 0.75rem;
-	letter-spacing: 0.1em;
-}
-
-.booking-expect-grid h2 {
-	margin: 0.4rem 0 0.5rem;
-	font-size: 1.15rem;
-}
-
-.booking-expect-grid p {
-	margin: 0;
-	font-size: 0.88rem;
-	line-height: 1.6;
-	color: var(--text-muted);
-}
-
-@media (max-width: 980px) {
-	.booking-expect-grid {
-		grid-template-columns: repeat(2, minmax(0, 1fr));
-	}
-}
-
-@media (max-width: 560px) {
-	.booking-expect-grid {
-		grid-template-columns: 1fr;
-	}
-}
 
 /* Send this to a friend */
 .share-friend {
@@ -3598,189 +3387,12 @@ footer {
 }
 
 /* Booking: full consultation or quick chat */
-.booking-type {
-	display: grid;
-	grid-template-columns: repeat(2, minmax(0, 1fr));
-	gap: 0.75rem;
-	margin: 0 0 1.6rem;
-	padding: 0;
-	border: 0;
-}
-
-.booking-type-option {
-	display: flex;
-	gap: 0.7rem;
-	align-items: flex-start;
-	padding: 0.9rem 1rem;
-	border: 1px solid var(--border);
-	background: var(--surface);
-	cursor: pointer;
-}
-
-.booking-type-option:has(input:checked) {
-	border-color: var(--gold);
-}
-
-.booking-type-option input {
-	margin-top: 0.25rem;
-	accent-color: var(--gold);
-}
-
-.booking-type-option strong {
-	display: block;
-	color: var(--text);
-	font-size: 0.95rem;
-}
-
-.booking-type-option small {
-	display: block;
-	margin-top: 0.2rem;
-	color: var(--text-muted);
-	font-size: 0.8rem;
-}
-
-@media (max-width: 480px) {
-	.booking-type {
-		grid-template-columns: 1fr;
-	}
-}
 
 /* ============================================================
    MARKET UPDATE PAGE
    ============================================================ */
-.mu-intro {
-	max-width: 620px;
-	color: var(--text-muted);
-	margin-top: 1.25rem;
-}
-
-.mu-asof {
-	margin: 1rem 0 1.75rem;
-	color: var(--gold);
-	font-size: 0.8rem;
-	letter-spacing: 0.08em;
-	min-height: 1.2em;
-}
-
-.mu-sections {
-	display: grid;
-	gap: 2.5rem;
-}
-
-.mu-section-title {
-	font-family: "Cormorant Garamond", serif;
-	font-size: 1.7rem;
-	font-weight: 500;
-	margin-bottom: 1rem;
-}
-
-.mu-table {
-	width: 100%;
-	border-collapse: collapse;
-	background: var(--surface);
-	border: 1px solid var(--border);
-}
-
-.mu-table th,
-.mu-table td {
-	text-align: left;
-	vertical-align: top;
-	padding: 0.85rem 1rem;
-	border-bottom: 1px solid var(--border);
-	font-size: 0.9rem;
-	font-weight: 400;
-}
-
-.mu-table thead th {
-	color: var(--text-muted);
-	font-size: 0.7rem;
-	letter-spacing: 0.12em;
-	text-transform: uppercase;
-	background: var(--surface-2);
-}
-
-.mu-table tbody tr:last-child th,
-.mu-table tbody tr:last-child td {
-	border-bottom: 0;
-}
-
-.mu-name {
-	font-weight: 500;
-	color: var(--text);
-}
-
-.mu-current {
-	color: var(--gold);
-	font-weight: 500;
-}
-
-.mu-table td:not(.mu-current) {
-	color: var(--text-muted);
-}
-
-.mu-disclaimer,
-.mu-error {
-	margin-top: 2rem;
-	color: var(--text-muted);
-	font-size: 0.8rem;
-	max-width: 720px;
-}
-
-.mu-disclaimer a {
-	text-decoration: underline;
-	text-underline-offset: 0.2em;
-	color: var(--gold);
-}
-
-@media (max-width: 700px) {
-	.mu-table thead {
-		display: none;
-	}
-
-	.mu-table,
-	.mu-table tbody,
-	.mu-table tr,
-	.mu-table th,
-	.mu-table td {
-		display: block;
-		width: 100%;
-	}
-
-	.mu-table tbody tr {
-		padding: 0.9rem 1rem;
-		border-bottom: 1px solid var(--border);
-	}
-
-	.mu-table tbody tr:last-child {
-		border-bottom: 0;
-	}
-
-	.mu-table th,
-	.mu-table td {
-		padding: 0.15rem 0;
-		border: 0;
-	}
-
-	.mu-name {
-		margin-bottom: 0.35rem;
-	}
-
-	.mu-table td::before {
-		content: attr(data-label) ": ";
-		color: var(--text-muted);
-		font-size: 0.7rem;
-		letter-spacing: 0.1em;
-		text-transform: uppercase;
-	}
-}
 
 /* Market Update: today's watchlist */
-.mu-daily-grid { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
-.mu-daily-card { padding: 14px 16px; border: 1px solid var(--border, rgba(0, 0, 0, 0.12)); border-radius: 12px; }
-.mu-daily-title { margin: 0 0 8px; font-size: 1rem; }
-.mu-daily-list { margin: 0; padding-left: 1.2em; line-height: 1.5; }
-.mu-daily-list li + li { margin-top: 4px; }
-.mu-daily-note { margin: 10px 0 0; font-size: 0.85rem; opacity: 0.75; }
 
 /* Client services (advisory page) */
 .client-services {
@@ -3878,24 +3490,6 @@ footer {
 	}
 
 	/* Booking: what to expect as a 2x2 grid so the form comes sooner */
-	.booking-expect-grid {
-		grid-template-columns: repeat(2, minmax(0, 1fr));
-		gap: 0.6rem;
-	}
-
-	.booking-expect-grid article {
-		padding: 0.9rem;
-	}
-
-	.booking-expect-grid h2 {
-		font-size: 1rem;
-		margin: 0.25rem 0 0.3rem;
-	}
-
-	.booking-expect-grid p {
-		font-size: 0.78rem;
-		line-height: 1.45;
-	}
 
 	/* Client services: 2x2 too */
 	.client-services-grid {
@@ -3918,133 +3512,6 @@ footer {
 }
 
 /* Telegram Mini App (app.html, and every page while in the app) */
-.in-telegram #site-nav,
-.in-telegram #site-footer,
-.in-telegram .detail-hero,
-.in-telegram .client-services,
-.in-telegram .consultation-cta,
-.in-telegram .guide-entry,
-.in-telegram .booking-expect,
-.in-telegram .calculator-intro,
-.in-telegram #calculators .quiz-teaser {
-	display: none !important;
-}
-
-.in-telegram main {
-	padding-top: 0;
-}
-
-.in-telegram {
-	--nav-height: 0px;
-}
-
-.in-telegram .compound-calculator-section,
-.in-telegram .booking-section {
-	padding-top: 1.25rem;
-}
-
-.mini-app-main {
-	padding: 2rem 1rem 2.5rem;
-	max-width: 560px;
-	margin: 0 auto;
-}
-
-.mini-app-head h1 {
-	font-family: "Cormorant Garamond", serif;
-	font-size: 2.1rem;
-	font-weight: 600;
-	line-height: 1.1;
-	margin: 0.35rem 0 0.4rem;
-}
-
-.mini-app-head p:last-child {
-	color: var(--text-muted);
-	font-size: 0.88rem;
-	line-height: 1.5;
-}
-
-.mini-app-book {
-	display: block;
-	margin: 1.25rem 0 1.75rem;
-	padding: 1rem 1.1rem;
-	background: var(--gold);
-	color: #0b0b0b;
-}
-
-.mini-app-book strong {
-	display: block;
-	font-size: 1rem;
-}
-
-.mini-app-book span {
-	font-size: 0.8rem;
-	opacity: 0.75;
-}
-
-.mini-app-heading {
-	font-size: 0.7rem;
-	letter-spacing: 0.18em;
-	text-transform: uppercase;
-	color: var(--gold);
-	margin: 0 0 0.7rem;
-	font-weight: 500;
-}
-
-.mini-app-grid {
-	display: grid;
-	grid-template-columns: repeat(2, minmax(0, 1fr));
-	gap: 0.55rem;
-	margin-bottom: 1.75rem;
-}
-
-.mini-app-grid a,
-.mini-app-list a {
-	display: flex;
-	flex-direction: column;
-	gap: 0.15rem;
-	padding: 0.85rem 0.9rem;
-	background: var(--surface);
-	border: 1px solid var(--border);
-	color: inherit;
-}
-
-.mini-app-grid a:active,
-.mini-app-list a:active {
-	border-color: var(--gold-dim);
-	background: var(--surface-2);
-}
-
-.mini-app-grid b {
-	font-size: 1.2rem;
-	font-weight: 400;
-	margin-bottom: 0.2rem;
-}
-
-.mini-app-grid strong,
-.mini-app-list strong {
-	font-size: 0.92rem;
-	font-weight: 600;
-	line-height: 1.25;
-}
-
-.mini-app-grid span,
-.mini-app-list span {
-	font-size: 0.74rem;
-	color: var(--text-muted);
-	line-height: 1.35;
-}
-
-.mini-app-list {
-	display: grid;
-	gap: 0.55rem;
-	margin-bottom: 1.75rem;
-}
-
-.mini-app-foot {
-	font-size: 0.7rem;
-	color: var(--text-muted);
-	line-height: 1.5;
-}
 
 /* Insurance: "What if it happens?" scenarios */
 .ins-sim {
@@ -4275,8 +3742,7 @@ footer {
    Softer calculators (Oct 2026): rounded cards, quieter borders, pill buttons.
    Scoped to the calculator section and the Telegram mini app.
    --------------------------------------------------------------------------- */
-#calculators,
-.mini-app {
+#calculators {
 	--r-lg: 18px;
 	--r-md: 12px;
 	--soft-border: rgba(255, 255, 255, 0.07);
@@ -4481,12 +3947,6 @@ footer {
 }
 
 /* Mini app tiles, same softness */
-.mini-app .mini-app-grid a,
-.mini-app .mini-app-list a,
-.mini-app .mini-app-book {
-	border-radius: var(--r-lg);
-	border-color: var(--soft-border);
-}
 
 /* ---------------------------------------------------------------------------
    Soft style, site-wide (Oct 2026): the calculators' look everywhere.
@@ -4502,11 +3962,6 @@ footer {
 .tool-card,
 .pillar-card,
 .quiz-card,
-.booking-expect-grid article,
-.booking-picker,
-.booking-section .booking-form,
-.booking-type-option,
-.booking-prefill-note,
 .client-services-grid article,
 .contact-list li a,
 .fitness-tile,
@@ -4518,17 +3973,13 @@ footer {
 .pay-plan-totals div,
 .loan-offset-panel,
 .offset-scenario,
-.mu-table,
 .quiz-teaser,
 .quiz-lineup,
 .insurance-alarm,
 .calculator-result-headline,
 .calculator-note-callout,
 .ins-sim,
-.ins-quick > div,
-.mini-app-grid a,
-.mini-app-list a,
-.mini-app-book {
+.ins-quick > div {
 	border-radius: var(--r-lg);
 	border-color: var(--soft-border);
 }
@@ -4543,9 +3994,6 @@ footer {
 input,
 select,
 textarea,
-.booking-date,
-.booking-time,
-.consultation-hours a,
 .quiz-option {
 	border-radius: var(--r-md);
 }
@@ -4553,9 +4001,6 @@ textarea,
 .booking-form input,
 .booking-form select,
 .booking-form textarea,
-.booking-date,
-.booking-time,
-.consultation-hours a,
 .quiz-option {
 	border-color: var(--soft-border);
 }
@@ -4584,7 +4029,6 @@ input[type="range"] {
 .money-guide-jump a,
 .github-preview-meta a,
 .github-preview-meta span,
-.booking-retry,
 .topic-chip {
 	border-radius: 999px;
 }
@@ -4598,20 +4042,6 @@ input[type="range"] {
 
 
 /* Mini app: quiz banner like the website's, and an odd last tile spans both columns */
-.mini-app-quiz {
-	margin: 0 0 1.75rem;
-}
-
-.mini-app-quiz-arrow {
-	color: var(--gold);
-	font-weight: 400;
-	font-size: 1.1rem;
-	margin-left: auto;
-}
-
-.mini-app-grid a:last-child:nth-child(odd) {
-	grid-column: 1 / -1;
-}
 
 /* ---------------------------------------------------------------------------
    Calculators: sliders, visuals, folded small print (Oct 2026)
@@ -4853,103 +4283,8 @@ form.is-quick .calc-detail {
 }
 
 /* Market Update: Market Pulse cards */
-.mu-pulse-grid {
-	display: grid;
-	grid-template-columns: repeat(4, minmax(0, 1fr));
-	gap: 0.6rem;
-}
-
-.mu-pulse-card {
-	display: flex;
-	flex-direction: column;
-	gap: 0.2rem;
-	padding: 0.9rem 1rem;
-	border-radius: var(--r-lg, 18px);
-	border: 1px solid var(--soft-border, var(--border));
-	background: var(--surface);
-}
-
-.mu-pulse-head {
-	display: flex;
-	justify-content: space-between;
-	align-items: center;
-	gap: 0.5rem;
-}
-
-.mu-pulse-name {
-	font-size: 0.78rem;
-	font-weight: 600;
-}
-
-.mu-pulse-day {
-	font-size: 0.74rem;
-	font-weight: 600;
-	padding: 0.1rem 0.5rem;
-	border-radius: 999px;
-	white-space: nowrap;
-}
-
-.mu-pulse-price {
-	font-family: "Cormorant Garamond", serif;
-	font-size: 1.6rem;
-	line-height: 1.15;
-}
-
-.mu-pulse-ytd {
-	font-size: 0.74rem;
-}
-
-.mu-pulse-info {
-	margin: 0.35rem 0 0;
-	font-size: 0.74rem;
-	line-height: 1.45;
-	color: var(--text-muted);
-}
-
-.mu-pulse-day.is-up { color: #7fd18b; background: rgba(127, 209, 139, 0.12); }
-.mu-pulse-day.is-down { color: #f08a7e; background: rgba(240, 138, 126, 0.12); }
-.mu-pulse-day.is-flat { color: var(--text-muted); background: rgba(255, 255, 255, 0.06); }
-.mu-pulse-ytd.is-up { color: #7fd18b; }
-.mu-pulse-ytd.is-down { color: #f08a7e; }
-.mu-pulse-ytd.is-flat { color: var(--text-muted); }
-
-@media (max-width: 860px) {
-	.mu-pulse-grid {
-		grid-template-columns: repeat(2, minmax(0, 1fr));
-	}
-}
 
 /* Market Update: bullish / bearish signal per indicator */
-.mu-signal { white-space: nowrap; }
-.mu-tone {
-	display: inline-block;
-	font-size: 0.72rem;
-	font-weight: 600;
-	letter-spacing: 0.04em;
-	padding: 0.12rem 0.55rem;
-	border-radius: 999px;
-	color: var(--text-muted);
-	background: rgba(255, 255, 255, 0.06);
-}
-.mu-tone.is-bullish { color: #7fd18b; background: rgba(127, 209, 139, 0.12); }
-.mu-tone.is-bearish { color: #f08a7e; background: rgba(240, 138, 126, 0.12); }
-.mu-tone-why {
-	display: block;
-	margin-top: 0.3rem;
-	font-size: 0.72rem;
-	color: var(--text-muted);
-	white-space: normal;
-}
-.mu-tone-overall {
-	margin-left: 0.75rem;
-	vertical-align: middle;
-	font-family: "Inter", system-ui, sans-serif;
-}
-@media (max-width: 700px) {
-	.mu-signal { margin-top: 0.4rem; }
-	.mu-signal .mu-tone-why { display: inline; margin: 0 0 0 0.5rem; }
-	.mu-tone-overall { display: table; margin: 0.4rem 0 0; }
-}
 
 /* Calculators: "Play with the numbers" sliders, shown above the result once it's in */
 .calc-tweak {
@@ -5004,7 +4339,6 @@ form.is-quick .calc-detail {
 /* Tap targets: 44px minimum (VectorLab viewports / WCAG 2.5.8) */
 .nav-logo { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; }
 .calc-mode button { min-height: 44px; padding: 0 1.2rem; }
-.booking-retry { min-height: 44px; padding: 0 1rem; margin: 0.35rem 0.25rem; }
 .money-guide-jump a { min-height: 44px; display: inline-flex; align-items: center; }
 .guide-tool-link { min-height: 44px; margin-top: 0.5rem; }
 .booking-form .check-row input,
@@ -5078,7 +4412,6 @@ a, button, summary, label, select, input, .topic-chip, .calc-mode button {
    the dark theme everywhere (Safari's unticked box is bright white). */
 .booking-form input[type="checkbox"],
 .booking-form input[type="radio"],
-.booking-type-option input[type="radio"],
 #calculators input[type="checkbox"],
 #calculators input[type="radio"] {
 	-webkit-appearance: none;
@@ -5096,7 +4429,6 @@ a, button, summary, label, select, input, .topic-chip, .calc-mode button {
 	transition: background-color 0.15s ease, border-color 0.15s ease;
 }
 .booking-form input[type="radio"],
-.booking-type-option input[type="radio"],
 #calculators input[type="radio"] {
 	border-radius: 50% !important;
 }
@@ -5111,7 +4443,6 @@ a, button, summary, label, select, input, .topic-chip, .calc-mode button {
 	transition: transform 0.15s ease;
 }
 .booking-form input[type="radio"]::after,
-.booking-type-option input[type="radio"]::after,
 #calculators input[type="radio"]::after {
 	content: "";
 	width: 8px;
@@ -5123,7 +4454,6 @@ a, button, summary, label, select, input, .topic-chip, .calc-mode button {
 }
 .booking-form input[type="checkbox"]:checked,
 .booking-form input[type="radio"]:checked,
-.booking-type-option input[type="radio"]:checked,
 #calculators input[type="checkbox"]:checked,
 #calculators input[type="radio"]:checked {
 	background: var(--gold) !important;
@@ -5134,13 +4464,11 @@ a, button, summary, label, select, input, .topic-chip, .calc-mode button {
 	transform: translateY(-1px) rotate(-45deg) scale(1);
 }
 .booking-form input[type="radio"]:checked::after,
-.booking-type-option input[type="radio"]:checked::after,
 #calculators input[type="radio"]:checked::after {
 	transform: scale(1);
 }
 .booking-form input[type="checkbox"]:focus-visible,
 .booking-form input[type="radio"]:focus-visible,
-.booking-type-option input[type="radio"]:focus-visible,
 #calculators input[type="checkbox"]:focus-visible,
 #calculators input[type="radio"]:focus-visible {
 	outline: 2px solid var(--gold);
@@ -5209,8 +4537,7 @@ a, button, summary, label, select, input, .topic-chip, .calc-mode button {
 		.fitness-tile,
 		.client-services-grid > *,
 		.money-principles-grid > *,
-		.software-grid > *,
-		.booking-step {
+		.software-grid > * {
 			animation: reveal-up linear both;
 			animation-timeline: view();
 			animation-range: entry 0% entry 40%;
@@ -5385,24 +4712,6 @@ a, button, summary, label, select, input, .topic-chip, .calc-mode button {
 }
 
 /* Booking: the form comes first; what to expect sits underneath. */
-.booking-expect {
-	padding: 0 0 4.5rem;
-}
-
-@media (max-width: 560px) {
-	.booking-time {
-		flex-direction: row;
-		align-items: center;
-		justify-content: space-between;
-		padding: 0.85rem 1rem;
-	}
-}
-
-.consultation-hours a:hover,
-.consultation-hours a:focus-visible {
-	border-color: var(--gold-dim);
-	color: var(--gold);
-}
 
 @media (max-width: 900px) {
 	.nav-book {
@@ -5415,9 +4724,7 @@ a, button, summary, label, select, input, .topic-chip, .calc-mode button {
 .hero-booking-link,
 .booking-submit,
 .nav-book,
-.pillar-card,
-.booking-date,
-.booking-time {
+.pillar-card {
 	transition:
 		background var(--transition),
 		border-color var(--transition),
@@ -5432,10 +4739,7 @@ a, button, summary, label, select, input, .topic-chip, .calc-mode button {
 .booking-submit:active,
 .nav-book:active,
 .tool-card:active,
-.pillar-card:active,
-.booking-date:active,
-.booking-time:active,
-.mini-app-grid a:active {
+.pillar-card:active {
 	transform: scale(0.97);
 }
 

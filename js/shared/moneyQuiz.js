@@ -61,7 +61,7 @@
 			superpower: "You will never go broke.",
 			blindSpot: "Cash in the bank quietly loses to inflation every single year.",
 			tip: "Keep 6 months of expenses easy to reach, then let the rest actually work.",
-			cta: "Want to see what your idle cash could be doing? Book a free chat with Shaun.",
+			cta: "Want to see what your idle cash could be doing? Message Shaun for a free chat.",
 			topics: ["Making idle cash work", "Beating inflation safely"],
 		},
 		cpf: {
@@ -91,7 +91,7 @@
 			superpower: "Time is on your side and you know it.",
 			blindSpot: "Being on autopilot so long you forget to check the plan still fits.",
 			tip: "Do a yearly check-up: protection, investments and goals.",
-			cta: "Want a second opinion that the plan holds up? Book a check-up.",
+			cta: "Want a second opinion that the plan holds up? Message Shaun for a check-up.",
 			topics: ["My yearly plan check-up", "Next-level investing"],
 		},
 	};
